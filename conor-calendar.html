@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conor Neal — Production Calendar</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+JP:wght@200;300;400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #080705;
+  --bg2:       #100e0b;
+  --bg3:       #181410;
+  --ink:       #ede4d4;
+  --ink-dim:   #8a7d6e;
+  --ink-ghost: rgba(237,228,212,0.18);
+  --amber:     #c4882a;
+  --amber-dim: #7a5010;
+  --amber-lt:  rgba(196,136,42,0.15);
+  --red:       #8a3020;
+  --line:      rgba(196,136,42,0.14);
+  --rule:      rgba(237,228,212,0.06);
+  --shoot:     rgba(138,48,32,0.22);
+  --shoot-b:   rgba(138,48,32,0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── GRAIN ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 999; opacity: 0.6;
+}
+
+/* ── VIGNETTE ── */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.75) 100%);
+  pointer-events: none; z-index: 998;
+}
+
+.page { max-width: 900px; margin: 0 auto; padding: 0 28px 120px; position: relative; z-index: 1; }
+
+/* ══════════════════════════════
+   HERO
+══════════════════════════════ */
+.hero {
+  padding: 80px 0 60px;
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 1.4s ease forwards 0.1s;
+}
+
+.hero-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 11px;
+  letter-spacing: 8px;
+  color: var(--amber);
+  opacity: 0.7;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(44px, 9vw, 82px);
+  line-height: 0.95;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--amber);
+}
+
+.hero-name {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-top: 18px;
+}
+
+.hero-kanji-row {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 28px;
+  opacity: 0.25;
+}
+
+.hero-kanji {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 22px;
+  color: var(--ink);
+}
+
+/* ── HERO QUOTE ── */
+.hero-quote {
+  max-width: 480px;
+  margin: 36px auto 0;
+  border-left: 2px solid var(--amber-dim);
+  padding-left: 18px;
+  text-align: left;
+}
+
+.hero-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: rgba(237,228,212,0.38);
+  line-height: 1.8;
+}
+
+.hero-quote cite {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber-dim);
+  font-style: normal;
+  display: block;
+  margin-top: 8px;
+}
+
+/* ══════════════════════════════
+   SECTION HEADERS
+══════════════════════════════ */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 64px 0 28px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.section-header-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 28px;
+  color: var(--amber);
+  opacity: 0.5;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.section-header-text {
+  flex: 1;
+}
+
+.section-header-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+.section-header-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 26px;
+  color: var(--ink);
+}
+
+.section-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ══════════════════════════════
+   MONTHLY TEMPLATE
+══════════════════════════════ */
+.month-goals {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 0.8s;
+}
+
+.month-goal {
+  border: 1px solid var(--line);
+  padding: 10px 18px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.month-goal::before {
+  content: '目標';
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 9px;
+  color: var(--amber-dim);
+}
+
+/* WEEK CARDS */
+.week-grid {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 4px;
+}
+
+.week-card {
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--amber-dim);
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  overflow: hidden;
+}
+
+.week-card:nth-child(1) { animation-delay: 0.9s;  border-left-color: rgba(196,136,42,0.6); }
+.week-card:nth-child(2) { animation-delay: 1.0s;  border-left-color: rgba(196,136,42,0.45); }
+.week-card:nth-child(3) { animation-delay: 1.1s;  border-left-color: rgba(138,48,32,0.8); }
+.week-card:nth-child(4) { animation-delay: 1.2s;  border-left-color: rgba(138,48,32,0.6); }
+
+.week-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  user-select: none;
+}
+
+.week-header:hover { background: rgba(196,136,42,0.04); }
+
+.week-num-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 20px;
+  color: var(--amber);
+  opacity: 0.6;
+  min-width: 28px;
+}
+
+.week-meta { flex: 1; }
+
+.week-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 2px;
+}
+
+.week-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.week-mode {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  text-transform: uppercase;
+}
+
+.week-toggle {
+  font-size: 10px;
+  color: var(--amber-dim);
+  transition: transform 0.3s;
+}
+
+.week-card.open .week-toggle { transform: rotate(180deg); }
+
+.week-days {
+  display: none;
+  padding: 0 0 8px;
+}
+
+.week-card.open .week-days { display: block; }
+
+.day-row {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+  min-height: 44px;
+}
+
+.day-row:last-child { border-bottom: none; }
+
+.day-row.shoot-day {
+  background: var(--shoot);
+  border-left: 2px solid var(--shoot-b);
+}
+
+.day-label {
+  padding: 12px 16px 12px 20px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border-right: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+}
+
+.day-row.shoot-day .day-label { color: #c87060; }
+
+.day-content {
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.day-task {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.day-row.shoot-day .day-task {
+  font-weight: 400;
+  color: #e0907a;
+}
+
+.day-note {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: var(--ink-dim);
+  letter-spacing: 0.5px;
+}
+
+/* ══════════════════════════════
+   PULL QUOTES
+══════════════════════════════ */
+.pull-quote {
+  margin: 48px 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.pull-quote-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: var(--amber);
+  opacity: 0.4;
+  margin-bottom: 12px;
+}
+
+.pull-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 300;
+  color: rgba(237,228,212,0.55);
+  line-height: 1.6;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.pull-quote cite {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber-dim);
+  font-style: normal;
+  display: block;
+  margin-top: 14px;
+}
+
+/* ══════════════════════════════
+   WEEK FOCUS
+══════════════════════════════ */
+.week-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  margin-bottom: 3px;
+}
+
+.wk-btn {
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  padding: 14px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+
+.wk-btn:hover { border-color: var(--amber-dim); background: var(--amber-lt); }
+
+.wk-btn.active {
+  border-color: var(--amber);
+  background: var(--amber-lt);
+}
+
+.wk-btn-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 20px;
+  color: var(--amber);
+  opacity: 0.6;
+  display: block;
+  margin-bottom: 4px;
+  transition: opacity 0.2s;
+}
+
+.wk-btn.active .wk-btn-jp { opacity: 1; }
+
+.wk-btn-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.wk-btn.active .wk-btn-label { color: var(--amber); }
+
+.week-focus-card {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--amber);
+  padding: 24px 28px;
+  display: none;
+}
+
+.week-focus-card.visible { display: block; }
+
+.focus-phase {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+
+.focus-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.focus-today {
+  background: rgba(196,136,42,0.07);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  margin-bottom: 14px;
+}
+
+.focus-today-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+
+.focus-today-task {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.focus-today-note {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  color: var(--ink-dim);
+}
+
+.focus-week-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+@media (max-width: 500px) {
+  .focus-week-list { grid-template-columns: 1fr; }
+  .week-selector { grid-template-columns: repeat(2, 1fr); }
+}
+
+.focus-day-item {
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: baseline;
+}
+
+.focus-day-item:last-child { border-bottom: none; }
+
+.focus-day-name {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  min-width: 32px;
+  text-transform: uppercase;
+}
+
+.focus-day-task {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: rgba(237,228,212,0.65);
+}
+
+/* ══════════════════════════════
+   DAILY CHECKLIST
+══════════════════════════════ */
+.checklist-wrap {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  margin-top: 4px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1.7s;
+}
+
+.checklist-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.checklist-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.checklist-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 20px;
+  color: var(--amber);
+  opacity: 0.5;
+}
+
+.checklist-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--ink);
+}
+
+.checklist-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.reset-btn {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber-dim);
+  background: none;
+  border: 1px solid var(--amber-dim);
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  color: var(--amber);
+  border-color: var(--amber);
+  background: var(--amber-lt);
+}
+
+.checklist-date {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+}
+
+.checklist-group { padding: 4px 0; }
+
+.checklist-group-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--amber);
+  padding: 12px 24px 6px;
+  opacity: 0.7;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { background: rgba(196,136,42,0.04); }
+
+.check-item input[type="checkbox"] {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--amber-dim);
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.check-item input[type="checkbox"]:checked {
+  background: var(--amber-dim);
+  border-color: var(--amber);
+}
+
+.check-item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 5l2.5 2.5L8 3' stroke='%23ede4d4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: cover;
+}
+
+.check-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--ink);
+  flex: 1;
+  transition: color 0.2s;
+}
+
+.check-item.done .check-label {
+  color: var(--ink-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--amber-dim);
+}
+
+.check-note {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: var(--ink-dim);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.check-noscreen {
+  font-size: 8px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8a4040;
+  border: 1px solid rgba(138,64,64,0.3);
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+/* progress */
+.progress-bar-wrap {
+  padding: 14px 24px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 2px;
+  background: rgba(237,228,212,0.08);
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.4s ease;
+}
+
+.progress-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+
+/* ══════════════════════════════
+   QUOTES STRIP
+══════════════════════════════ */
+.quotes-strip {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 1.9s;
+}
+
+@media (max-width: 560px) {
+  .quotes-strip { grid-template-columns: 1fr; }
+}
+
+.quote-card {
+  border: 1px solid var(--rule);
+  padding: 20px 22px;
+  background: var(--bg2);
+  position: relative;
+  overflow: hidden;
+}
+
+.quote-card::before {
+  content: attr(data-jp);
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 28px;
+  color: var(--amber);
+  opacity: 0.07;
+  line-height: 1;
+}
+
+.quote-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(237,228,212,0.45);
+  line-height: 1.75;
+  margin-bottom: 10px;
+}
+
+.quote-card cite {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber-dim);
+  font-style: normal;
+}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+.footer {
+  text-align: center;
+  padding: 60px 0 20px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards 2.1s;
+}
+
+.footer-jp {
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 200;
+  font-size: 32px;
+  color: var(--amber);
+  opacity: 0.2;
+  letter-spacing: 10px;
+  margin-bottom: 12px;
+}
+
+.footer p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: rgba(237,228,212,0.2);
+  letter-spacing: 1px;
+}
+
+/* ══════════════════════════════
+   ANIMATIONS
+══════════════════════════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ══════════════════════════════
+   PRINT
+══════════════════════════════ */
+@media print {
+  body { background: #fff; color: #111; }
+  body::before, body::after { display: none; }
+  :root {
+    --bg: #fff; --bg2: #f8f6f2; --ink: #111; --ink-dim: #666;
+    --amber: #8a5a10; --amber-dim: #6a4008; --line: rgba(0,0,0,0.15);
+    --rule: rgba(0,0,0,0.08); --shoot: rgba(180,60,40,0.08);
+  }
+  .week-days { display: block !important; }
+  .week-toggle { display: none; }
+  .reset-btn { display: none; }
+  .hero { padding: 40px 0 30px; }
+  .page { padding: 0 20px 40px; }
+  .quotes-strip { page-break-before: always; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero">
+    <div class="hero-jp">監督の手帳　／　制作カレンダー</div>
+    <h1>Production<br><em>Calendar</em></h1>
+    <div class="hero-name">Conor Neal — AVRA Film Studios</div>
+    <div class="hero-kanji-row">
+      <span class="hero-kanji">創</span>
+      <span class="hero-kanji">造</span>
+      <span class="hero-kanji">光</span>
+      <span class="hero-kanji">影</span>
+      <span class="hero-kanji">魂</span>
+    </div>
+    <div class="hero-quote">
+      <p>The image is not a certain meaning expressed by the director, but an entire world reflected as in a drop of water.</p>
+      <cite>— Andrei Tarkovsky</cite>
+    </div>
+  </div>
+
+  <!-- ═══ MONTHLY TEMPLATE ═══ -->
+  <div class="section-header" style="animation-delay:0.7s">
+    <div class="section-header-jp">月</div>
+    <div class="section-header-text">
+      <div class="section-header-label">Repeating Template</div>
+      <div class="section-header-title">Monthly Production Cycle</div>
+    </div>
+  </div>
+
+  <div class="month-goals">
+    <div class="month-goal">1 Short Film / Month</div>
+    <div class="month-goal">1 Spec Ad / Month</div>
+    <div class="month-goal">Both Exported by Week 4</div>
+  </div>
+
+  <div class="week-grid">
+
+    <!-- WEEK 1 -->
+    <div class="week-card open" id="wk1">
+      <div class="week-header" onclick="toggleWeek('wk1')">
+        <div class="week-num-jp">一</div>
+        <div class="week-meta">
+          <div class="week-label">Week 01 — 創造</div>
+          <div class="week-title">Short Film Pre-Production</div>
+        </div>
+        <div class="week-mode">Writing + Prep</div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-days">
+        <div class="day-row">
+          <div class="day-label">Mon</div>
+          <div class="day-content">
+            <div class="day-task">Concept + Short Film Script Begins</div>
+            <div class="day-note">Write without stopping. Commit to the idea.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Tue</div>
+          <div class="day-content">
+            <div class="day-task">Script Continued</div>
+            <div class="day-note">Push through the middle. No editing yet.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Wed</div>
+          <div class="day-content">
+            <div class="day-task">Script Draft Complete + Mila Mood Board</div>
+            <div class="day-note">Finish the draft. Then build the visual world.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Thu</div>
+          <div class="day-content">
+            <div class="day-task">Storyboard</div>
+            <div class="day-note">Every shot. Rough is fine. Think on the page.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Fri</div>
+          <div class="day-content">
+            <div class="day-task">Cast + Locations Locked / Props List</div>
+            <div class="day-note">Logistics day. Confirm everything.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Sat</div>
+          <div class="day-content">
+            <div class="day-task">Script Polish + Shot List Final</div>
+            <div class="day-note">Last pass. Know every frame before you shoot.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Sun</div>
+          <div class="day-content">
+            <div class="day-task">静 — Reset</div>
+            <div class="day-note">Rest. Let the week settle.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 2 -->
+    <div class="week-card" id="wk2">
+      <div class="week-header" onclick="toggleWeek('wk2')">
+        <div class="week-num-jp">二</div>
+        <div class="week-meta">
+          <div class="week-label">Week 02 — 準備</div>
+          <div class="week-title">Spec Ad Pre-Production</div>
+        </div>
+        <div class="week-mode">Writing + Prep</div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-days">
+        <div class="day-row">
+          <div class="day-label">Mon</div>
+          <div class="day-content">
+            <div class="day-task">Spec Ad Concept + Script Begins</div>
+            <div class="day-note">Brand, tone, visual language. Write fast.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Tue</div>
+          <div class="day-content">
+            <div class="day-task">Spec Ad Script Continued</div>
+            <div class="day-note">Short form discipline. Every second counts.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Wed</div>
+          <div class="day-content">
+            <div class="day-task">Script Complete + Mila Mood Board</div>
+            <div class="day-note">Lock the look. Commercial aesthetic, your eye.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Thu</div>
+          <div class="day-content">
+            <div class="day-task">Spec Ad Storyboard + Polish</div>
+            <div class="day-note">Shot list. Every angle justified.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Fri</div>
+          <div class="day-content">
+            <div class="day-task">Cast + Locations + Props Locked</div>
+            <div class="day-note">Confirm short film cast too. Both shoots planned.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Sat</div>
+          <div class="day-content">
+            <div class="day-task">Gear Check + Call Sheet Prepared</div>
+            <div class="day-note">Prep for next week's shoot. Nothing surprises you.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Sun</div>
+          <div class="day-content">
+            <div class="day-task">静 — Reset</div>
+            <div class="day-note">Two weeks of writing done. Shoot week starts tomorrow.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 3 -->
+    <div class="week-card" id="wk3">
+      <div class="week-header" onclick="toggleWeek('wk3')">
+        <div class="week-num-jp">三</div>
+        <div class="week-meta">
+          <div class="week-label">Week 03 — 撮影</div>
+          <div class="week-title">Short Film Shoot</div>
+        </div>
+        <div class="week-mode">Production</div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-days">
+        <div class="day-row">
+          <div class="day-label">Mon</div>
+          <div class="day-content">
+            <div class="day-task">Final Location Scout</div>
+            <div class="day-note">Walk every shot. Solve problems before set.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Tue</div>
+          <div class="day-content">
+            <div class="day-task">Crew + Gear Confirmed</div>
+            <div class="day-note">Everyone knows the call time. Gear packed.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Wed</div>
+          <div class="day-content">
+            <div class="day-task">Final Script + Shot List Review</div>
+            <div class="day-note">Director's prep. Know it cold.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Thu</div>
+          <div class="day-content">
+            <div class="day-task">Travel / Final Logistics / Rest</div>
+            <div class="day-note">Show up to set rested. That's the job tonight.</div>
+          </div>
+        </div>
+        <div class="day-row shoot-day">
+          <div class="day-label">Fri–Sun</div>
+          <div class="day-content">
+            <div class="day-task">SHORT FILM SHOOT</div>
+            <div class="day-note">Shoot days. Everything was written for this.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEK 4 -->
+    <div class="week-card" id="wk4">
+      <div class="week-header" onclick="toggleWeek('wk4')">
+        <div class="week-num-jp">四</div>
+        <div class="week-meta">
+          <div class="week-label">Week 04 — 編集</div>
+          <div class="week-title">Spec Ad Shoot + Edit Both</div>
+        </div>
+        <div class="week-mode">Production + Post</div>
+        <div class="week-toggle">▼</div>
+      </div>
+      <div class="week-days">
+        <div class="day-row">
+          <div class="day-label">Mon</div>
+          <div class="day-content">
+            <div class="day-task">Short Film Rough Cut</div>
+            <div class="day-note">Ingest, sync, first assembly. No judgment yet.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Tue</div>
+          <div class="day-content">
+            <div class="day-task">Short Film Edit Continues + Spec Prep</div>
+            <div class="day-note">Picture lock target. Spec gear packed.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Wed</div>
+          <div class="day-content">
+            <div class="day-task">Short Film Fine Cut + Colour Begins</div>
+            <div class="day-note">Get it close. AuraFX grade.</div>
+          </div>
+        </div>
+        <div class="day-row shoot-day">
+          <div class="day-label">Thu–Sat</div>
+          <div class="day-content">
+            <div class="day-task">SPEC AD SHOOT</div>
+            <div class="day-note">Commercial production. Tight, intentional, beautiful.</div>
+          </div>
+        </div>
+        <div class="day-row">
+          <div class="day-label">Sun</div>
+          <div class="day-content">
+            <div class="day-task">Both Delivered. Month Done. 静</div>
+            <div class="day-note">Review the month. What worked. What to sharpen.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /week-grid -->
+
+  <!-- ═══ CURRENT WEEK FOCUS ═══ -->
+  <div class="section-header" style="animation-delay:1.3s">
+    <div class="section-header-jp">今</div>
+    <div class="section-header-text">
+      <div class="section-header-label">Where You Are Now</div>
+      <div class="section-header-title">Current Week Focus</div>
+    </div>
+  </div>
+
+  <div class="week-selector">
+    <div class="wk-btn" id="wbtn1" onclick="selectWeek(1)">
+      <span class="wk-btn-jp">一</span>
+      <div class="wk-btn-label">Week 1<br>Short Film</div>
+    </div>
+    <div class="wk-btn" id="wbtn2" onclick="selectWeek(2)">
+      <span class="wk-btn-jp">二</span>
+      <div class="wk-btn-label">Week 2<br>Spec Ad</div>
+    </div>
+    <div class="wk-btn" id="wbtn3" onclick="selectWeek(3)">
+      <span class="wk-btn-jp">三</span>
+      <div class="wk-btn-label">Week 3<br>Shoot</div>
+    </div>
+    <div class="wk-btn" id="wbtn4" onclick="selectWeek(4)">
+      <span class="wk-btn-jp">四</span>
+      <div class="wk-btn-label">Week 4<br>Edit + Deliver</div>
+    </div>
+  </div>
+
+  <div class="week-focus-card" id="focus-card"></div>
+
+  <!-- ═══ DAILY CHECKLIST ═══ -->
+  <div class="section-header" style="animation-delay:1.6s">
+    <div class="section-header-jp">確</div>
+    <div class="section-header-text">
+      <div class="section-header-label">Interactive</div>
+      <div class="section-header-title">Daily Checklist</div>
+    </div>
+  </div>
+
+  <div class="checklist-wrap">
+    <div class="checklist-header">
+      <div class="checklist-header-left">
+        <div class="checklist-jp">毎日</div>
+        <div>
+          <div class="checklist-title">Today's Tasks</div>
+          <div class="checklist-label">resets each day</div>
+        </div>
+      </div>
+      <button class="reset-btn" onclick="resetChecklist()">Reset Day</button>
+    </div>
+    <div class="checklist-date" id="today-date"></div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Morning — No Screens</div>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c1"> <span class="check-label">Wake at 05:00. No phone.</span> <span class="check-noscreen">no screen</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c2"> <span class="check-label">Breathwork + Meditation + Visualization</span> <span class="check-note">30–40 min</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c3"> <span class="check-label">Yoga + Stretching</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c4"> <span class="check-label">Pull-ups or Run</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c5"> <span class="check-label">Journal (analog, no screens)</span> <span class="check-noscreen">analog</span>
+      </label>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Work</div>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c6"> <span class="check-label">Create block — 2–3 hrs</span> <span class="check-note">write anything</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c7"> <span class="check-label">Business block — 2–3 hrs</span> <span class="check-note">AVRA / AuraFX</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c8"> <span class="check-label">Production task for current week</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c9"> <span class="check-label">Talk like a director. Think like one.</span> <span class="check-note">no negativity</span>
+      </label>
+    </div>
+
+    <div class="checklist-group">
+      <div class="checklist-group-label">Evening — Screens Down</div>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c10"> <span class="check-label">Screens off by 21:00</span> <span class="check-noscreen">no screen</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c11"> <span class="check-label">Read for 30 minutes</span>
+      </label>
+      <label class="check-item" onclick="toggleCheck(this)">
+        <input type="checkbox" data-id="c12"> <span class="check-label">In bed by 23:00</span>
+      </label>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-label" id="progress-label">0 / 12</div>
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="progress-label" id="progress-pct">0%</div>
+    </div>
+  </div>
+
+  <!-- PULL QUOTE -->
+  <div class="pull-quote" style="animation-delay:1.8s">
+    <div class="pull-quote-jp">見えないものを見せよ</div>
+    <p>Make visible what, without you, might perhaps never have been seen.</p>
+    <cite>— Robert Bresson</cite>
+  </div>
+
+  <!-- ═══ DIRECTOR QUOTES ═══ -->
+  <div class="section-header" style="animation-delay:1.85s">
+    <div class="section-header-jp">言</div>
+    <div class="section-header-text">
+      <div class="section-header-label">On the Wall</div>
+      <div class="section-header-title">Director's Words</div>
+    </div>
+  </div>
+
+  <div class="quotes-strip">
+    <div class="quote-card" data-jp="魂">
+      <p>To be an artist means never to avert one's eyes.</p>
+      <cite>— Akira Kurosawa</cite>
+    </div>
+    <div class="quote-card" data-jp="光">
+      <p>I make films because I need to. Not because I want to.</p>
+      <cite>— Ingmar Bergman</cite>
+    </div>
+    <div class="quote-card" data-jp="時">
+      <p>The cinema is not a craft. It is an art. One is always alone on the set as before the blank page.</p>
+      <cite>— Robert Bresson</cite>
+    </div>
+    <div class="quote-card" data-jp="道">
+      <p>Sculpting in time — that is the only instrument of cinema. The only way to express truth.</p>
+      <cite>— Andrei Tarkovsky</cite>
+    </div>
+    <div class="quote-card" data-jp="影">
+      <p>Without an element of the crude and the raw, there is no creative work.</p>
+      <cite>— Akira Kurosawa</cite>
+    </div>
+    <div class="quote-card" data-jp="夢">
+      <p>All art is autobiographical. The pearl is the oyster's autobiography.</p>
+      <cite>— Federico Fellini</cite>
+    </div>
+    <div class="quote-card" data-jp="静">
+      <p>I don't think cinema can do everything. I discovered what I could do with cinema, and I only do that.</p>
+      <cite>— Yasujiro Ozu</cite>
+    </div>
+    <div class="quote-card" data-jp="風">
+      <p>A story should have a beginning, a middle, and an end — but not necessarily in that order.</p>
+      <cite>— Jean-Luc Godard</cite>
+    </div>
+    <div class="quote-card" data-jp="水">
+      <p>The films that have the most effect on me are those with the most gaps — the ones that allow me to work as a co-creator.</p>
+      <cite>— Abbas Kiarostami</cite>
+    </div>
+    <div class="quote-card" data-jp="炎">
+      <p>I'm not interested in the surface of things. I'm interested in what's underneath.</p>
+      <cite>— Michelangelo Antonioni</cite>
+    </div>
+    <div class="quote-card" data-jp="記">
+      <p>In my films I want to capture the feeling of time passing. Not time itself — the feeling of it.</p>
+      <cite>— Wong Kar-wai</cite>
+    </div>
+    <div class="quote-card" data-jp="森">
+      <p>I don't make films to show people how to live. I make films to show people how people live.</p>
+      <cite>— Hirokazu Kore-eda</cite>
+    </div>
+    <div class="quote-card" data-jp="深">
+      <p>Ideas are like fish. If you want to catch the big fish, you've got to go deeper.</p>
+      <cite>— David Lynch</cite>
+    </div>
+    <div class="quote-card" data-jp="真">
+      <p>The dream of every film is to be remembered as a dream — something that felt true while it was happening.</p>
+      <cite>— Andrei Tarkovsky</cite>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-jp">創造　撮影　編集　繰返</div>
+    <p>create · shoot · edit · repeat</p>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+// ── WEEK TOGGLE ──
+function toggleWeek(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// ── WEEK FOCUS ──
+const WEEK_DATA = {
+  1: {
+    phase: '週一 — 創造',
+    title: 'Short Film Pre-Production',
+    days: {
+      Mon: { task: 'Concept + Short Film Script Begins', note: 'Write without stopping. Commit to the idea.' },
+      Tue: { task: 'Script Continued', note: 'Push through the middle. No editing yet.' },
+      Wed: { task: 'Script Draft Complete + Mila Mood Board', note: 'Finish the draft. Then build the visual world.' },
+      Thu: { task: 'Storyboard', note: 'Every shot. Rough is fine. Think on the page.' },
+      Fri: { task: 'Cast + Locations Locked / Props List', note: 'Logistics day. Confirm everything.' },
+      Sat: { task: 'Script Polish + Shot List Final', note: 'Last pass. Know every frame before you shoot.' },
+      Sun: { task: '静 — Reset', note: 'Rest. Let the week settle.' }
+    }
+  },
+  2: {
+    phase: '週二 — 準備',
+    title: 'Spec Ad Pre-Production',
+    days: {
+      Mon: { task: 'Spec Ad Concept + Script Begins', note: 'Brand, tone, visual language. Write fast.' },
+      Tue: { task: 'Spec Ad Script Continued', note: 'Short form discipline. Every second counts.' },
+      Wed: { task: 'Script Complete + Mila Mood Board', note: 'Lock the look. Commercial aesthetic, your eye.' },
+      Thu: { task: 'Spec Ad Storyboard + Polish', note: 'Shot list. Every angle justified.' },
+      Fri: { task: 'Cast + Locations + Props Locked', note: 'Confirm short film cast too. Both shoots planned.' },
+      Sat: { task: 'Gear Check + Call Sheet Prepared', note: 'Prep for next week\'s shoot. Nothing surprises you.' },
+      Sun: { task: '静 — Reset', note: 'Two weeks of writing done. Shoot week starts tomorrow.' }
+    }
+  },
+  3: {
+    phase: '週三 — 撮影',
+    title: 'Short Film Shoot',
+    days: {
+      Mon: { task: 'Final Location Scout', note: 'Walk every shot. Solve problems before set.' },
+      Tue: { task: 'Crew + Gear Confirmed', note: 'Everyone knows the call time. Gear packed.' },
+      Wed: { task: 'Final Script + Shot List Review', note: 'Director\'s prep. Know it cold.' },
+      Thu: { task: 'Travel / Final Logistics / Rest', note: 'Show up to set rested. That\'s the job tonight.' },
+      Fri: { task: '▶ SHORT FILM SHOOT', note: 'Everything was written for this.' },
+      Sat: { task: '▶ SHORT FILM SHOOT', note: 'Everything was written for this.' },
+      Sun: { task: '▶ SHORT FILM SHOOT / Wrap', note: 'Get everything. Review on card tonight.' }
+    }
+  },
+  4: {
+    phase: '週四 — 編集',
+    title: 'Spec Ad Shoot + Edit Both',
+    days: {
+      Mon: { task: 'Short Film Rough Cut', note: 'Ingest, sync, first assembly. No judgment yet.' },
+      Tue: { task: 'Short Film Edit Continues + Spec Prep', note: 'Picture lock target. Spec gear packed.' },
+      Wed: { task: 'Short Film Fine Cut + Colour Begins', note: 'Get it close. AuraFX grade.' },
+      Thu: { task: '▶ SPEC AD SHOOT', note: 'Commercial production. Tight, intentional, beautiful.' },
+      Fri: { task: '▶ SPEC AD SHOOT', note: 'Commercial production. Tight, intentional, beautiful.' },
+      Sat: { task: '▶ SPEC AD SHOOT / Spec Ad Edit Begins', note: 'Wrap and immediately start the cut.' },
+      Sun: { task: 'Both Delivered. Month Done. 静', note: 'Review the month. What worked. What to sharpen.' }
+    }
+  }
+};
+
+const DAY_NAMES = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function selectWeek(num) {
+  // save
+  localStorage.setItem('conor_week', num);
+  // update buttons
+  [1,2,3,4].forEach(n => {
+    document.getElementById('wbtn' + n).classList.toggle('active', n === num);
+  });
+  // render card
+  const data = WEEK_DATA[num];
+  const todayName = DAY_NAMES[new Date().getDay()];
+  const today = data.days[todayName] || data.days['Mon'];
+  const card = document.getElementById('focus-card');
+  card.classList.add('visible');
+  card.innerHTML = `
+    <div class="focus-phase">${data.phase}</div>
+    <div class="focus-title">${data.title}</div>
+    <div class="focus-today">
+      <div class="focus-today-label">Today — ${todayName}</div>
+      <div class="focus-today-task">${today.task}</div>
+      <div class="focus-today-note">${today.note}</div>
+    </div>
+    <div class="focus-week-list">
+      ${Object.entries(data.days).map(([day, d]) => `
+        <div class="focus-day-item${day === todayName ? ' shoot-day' : ''}">
+          <span class="focus-day-name">${day}</span>
+          <span class="focus-day-task">${d.task}</span>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// Init week focus
+const savedWeek = parseInt(localStorage.getItem('conor_week'));
+if (savedWeek && savedWeek >= 1 && savedWeek <= 4) selectWeek(savedWeek);
+
+// ── DATE ──
+function setDate() {
+  const d = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  document.getElementById('today-date').textContent = d.toLocaleDateString('en-US', opts).toUpperCase();
+}
+setDate();
+
+// ── CHECKLIST ──
+const STORAGE_KEY = 'conor_checklist';
+const DATE_KEY    = 'conor_checklist_date';
+const TOTAL = 12;
+
+function todayStr() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function loadChecklist() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  const savedDate = localStorage.getItem(DATE_KEY);
+  if (savedDate !== todayStr()) {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(DATE_KEY);
+    return {};
+  }
+  return saved ? JSON.parse(saved) : {};
+}
+
+function saveChecklist(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(DATE_KEY, todayStr());
+}
+
+function applyState(state) {
+  let count = 0;
+  document.querySelectorAll('.check-item input[type="checkbox"]').forEach(cb => {
+    const id = cb.getAttribute('data-id');
+    if (state[id]) {
+      cb.checked = true;
+      cb.closest('.check-item').classList.add('done');
+      count++;
+    } else {
+      cb.checked = false;
+      cb.closest('.check-item').classList.remove('done');
+    }
+  });
+  updateProgress(count);
+}
+
+function updateProgress(count) {
+  const pct = Math.round((count / TOTAL) * 100);
+  document.getElementById('progress-label').textContent = `${count} / ${TOTAL}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function toggleCheck(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  // click fires after native toggle, so read new value
+  setTimeout(() => {
+    const state = loadChecklist();
+    state[cb.getAttribute('data-id')] = cb.checked;
+    item.classList.toggle('done', cb.checked);
+    saveChecklist(state);
+    const count = Object.values(state).filter(Boolean).length;
+    updateProgress(count);
+  }, 0);
+}
+
+function resetChecklist() {
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(DATE_KEY);
+  applyState({});
+}
+
+// Init
+applyState(loadChecklist());
+
+// Auto-reset at midnight
+function msUntilMidnight() {
+  const now = new Date();
+  const midnight = new Date(now);
+  midnight.setHours(24, 0, 0, 0);
+  return midnight - now;
+}
+setTimeout(() => {
+  resetChecklist();
+  setDate();
+}, msUntilMidnight());
+</script>
+</body>
+</html>
